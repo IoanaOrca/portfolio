@@ -19,6 +19,15 @@ export default defineConfig({
         optional: false,
         url: true,
       }),
+      // Formspree endpoint for the contact form, e.g.
+      // https://formspree.io/f/xxxxxxxx — same "fail the build" rationale as
+      // PUBLIC_SUBSCRIBE_URL above.
+      PUBLIC_CONTACT_FORM_URL: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: false,
+        url: true,
+      }),
     },
   },
   image: {

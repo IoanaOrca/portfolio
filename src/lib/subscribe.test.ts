@@ -29,6 +29,7 @@ function fields(overrides: Partial<SubscribeFields> = {}): SubscribeFields {
     email: 'ioana@example.com',
     firstName: 'Ioana',
     honeypot: '',
+    source: 'start-here',
     ...overrides,
   };
 }
@@ -91,7 +92,7 @@ describe('subscribe', () => {
       email: 'ioana@example.com',
       firstName: 'Ioana',
       website: '',
-      source: 'coming-soon',
+      source: 'start-here',
       consent: CONSENT_VERSION,
     });
   });

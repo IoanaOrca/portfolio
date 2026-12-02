@@ -1,0 +1,37 @@
+---
+import Button from '../Button.astro';
+---
+
+<section>
+  <div
+    class="mx-auto grid max-w-page grid-cols-1 items-center gap-16 px-gutter py-section lg:grid-cols-2"
+  >
+    <div>
+      <p class="mb-7 text-xs tracking-eyebrow text-peach-700 uppercase">
+        Work with me
+      </p>
+      <h1
+        class="text-display-xl leading-[1.04] tracking-[-0.01em] text-ink-900"
+      >
+        Ready to{' '}
+        <span class="text-peach-700 italic">go deeper?</span>
+      </h1>
+      <p class="mt-9 max-w-lg text-lg leading-[1.65] text-ink-700">
+        One-to-one Demartini Method sessions, online, in English or Romanian.
+      </p>
+      <Button
+        href="/contact"
+        class="mt-10"
+      >
+        Book a session
+      </Button>
+    </div>
+    <div
+      role="img"
+      aria-label="Placeholder: you in a session setting, or hands and notebook detail"
+      class="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-card border border-dashed border-ink-500 bg-paper-100 p-6 text-center text-sm text-ink-700"
+    >
+      [Photo — you in a session setting, or hands & notebook detail]
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+---
+interface Props {
+  href?: string;
+  /* Only meaningful with href — opens the link in a new tab. */
+  external?: boolean;
+  type?: 'button' | 'submit';
+  /* light is for a dark section — cream fill, brown text. outline is a
+     lower-emphasis secondary action — bordered, no fill. */
+  variant?: 'primary' | 'light' | 'outline';
+  class?: string;
+}
+
+const {
+  href,
+  external = false,
+  type = 'button',
+  variant = 'primary',
+  class: className,
+} = Astro.props;
+
+const variants = {
+  primary: 'bg-olive-600 text-paper-50 hover:bg-olive-700 hover:text-paper-50',
+  light: 'bg-paper-50 text-peach-700 hover:bg-paper-25 hover:text-peach-700',
+  outline:
+    'border border-olive-600 text-peach-700 hover:bg-paper-100 hover:text-peach-700',
+};
+
+const classes = [
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-7 py-3 text-center text-[15px] leading-[1.35] font-semibold no-underline transition-[background-color] duration-150 disabled:cursor-default disabled:opacity-70',
+  variants[variant],
+  className,
+];
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      class:list={classes}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      type={type}
+      class:list={classes}
+    >
+      <slot />
+    </button>
+  )
+}

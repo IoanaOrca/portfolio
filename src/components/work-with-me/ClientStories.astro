@@ -1,0 +1,32 @@
+---
+import QuoteCard from '../QuoteCard.astro';
+---
+
+<section
+  aria-labelledby="what-changed-for-them"
+  class="bg-ink-900"
+>
+  <div class="mx-auto max-w-page px-gutter py-section">
+    <p class="mb-5 text-xs tracking-eyebrow text-peach-300 uppercase">
+      Client stories
+    </p>
+    <h2
+      id="what-changed-for-them"
+      class="mb-12 text-display-lg leading-[1.1] text-paper-50"
+    >
+      What changed for them
+    </h2>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <QuoteCard
+        variant="dark"
+        quote="[Client story or result — to add, with permission]"
+        name="[First name]"
+      />
+      <QuoteCard
+        variant="dark"
+        quote="[Client story or result — to add, with permission]"
+        name="[First name]"
+      />
+    </div>
+  </div>
+</section>

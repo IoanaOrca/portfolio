@@ -1,0 +1,99 @@
+---
+import Button from '../Button.astro';
+import SignupForm from '../SignupForm.astro';
+import ResourceCard from './ResourceCard.astro';
+---
+
+<section>
+  <div class="mx-auto flex max-w-page flex-col gap-8 px-gutter pb-section">
+    <ResourceCard
+      panelClass="bg-olive-600 text-paper-50"
+      panelLabel="Online test · free"
+      panelTitle="The values test"
+    >
+      <p class="text-xs tracking-[0.18em] text-peach-700 uppercase">
+        For when you feel stuck
+      </p>
+      <h2 class="text-display-md leading-[1.1] text-ink-900">
+        Discover what truly drives you
+      </h2>
+      <p class="text-lg leading-[1.65] text-ink-900">
+        You feel stuck, unsure who you are or what comes next. Every choice
+        feels heavy, because you’re weighing it against what others expect of
+        you.
+      </p>
+      <p class="text-base leading-[1.65] text-ink-700">
+        <strong class="font-semibold text-ink-900">What you get:</strong> a clear
+        picture of your highest values. When you know what you truly value, decisions
+        get simple.
+      </p>
+      <div class="mt-2 flex flex-wrap items-center gap-5">
+        <Button href="/values">Take the free values test</Button>
+        <span class="text-sm text-ink-700">
+          Opens on ioanaorca.com/values
+        </span>
+      </div>
+    </ResourceCard>
+
+    <ResourceCard
+      panelClass="bg-peach-100 text-ink-900"
+      panelLabel="Step-by-step PDF · free"
+      panelTitle="Release parental & authority wounds"
+    >
+      <p class="text-xs tracking-[0.18em] text-peach-700 uppercase">
+        For resentment you can’t let go of
+      </p>
+      <h2 class="text-display-md leading-[1.1] text-ink-900">
+        Release parental and authority wounds
+      </h2>
+      <p class="text-lg leading-[1.65] text-ink-900">
+        The same tension keeps showing up with authority figures: a parent, a
+        boss, anyone who has a say over you. You’ve tried to let it go, but it
+        keeps coming back.
+      </p>
+      <p class="text-base leading-[1.65] text-ink-700">
+        <strong class="font-semibold text-ink-900">What you get:</strong> a step-by-step
+        guide to dissolve the resentment where it started.
+      </p>
+      <SignupForm
+        id="wounds-guide"
+        source="free-resources-wounds"
+        theme="light"
+        buttonLabel="Send me the guide"
+        successHeading="Got it."
+        successBody="I’ll send the guide to your inbox shortly."
+      />
+    </ResourceCard>
+
+    <ResourceCard
+      panelClass="bg-ink-900 text-paper-50"
+      panelLabelClass="text-peach-300"
+      panelLabel="Step-by-step PDF · free"
+      panelTitle="Dissolve shame & guilt"
+    >
+      <p class="text-xs tracking-[0.18em] text-peach-700 uppercase">
+        For shame around money and self-worth
+      </p>
+      <h2 class="text-display-md leading-[1.1] text-ink-900">
+        Dissolve shame and guilt
+      </h2>
+      <p class="text-lg leading-[1.65] text-ink-900">
+        You work hard, yet something whispers you don’t deserve more. Money,
+        success and recognition come with a quiet guilt, so you hold yourself
+        back.
+      </p>
+      <p class="text-base leading-[1.65] text-ink-700">
+        <strong class="font-semibold text-ink-900">What you get:</strong> a step-by-step
+        guide to clear that voice and feel worthy of what you earn.
+      </p>
+      <SignupForm
+        id="shame-guide"
+        source="free-resources-shame"
+        theme="light"
+        buttonLabel="Send me the guide"
+        successHeading="Got it."
+        successBody="I’ll send the guide to your inbox shortly."
+      />
+    </ResourceCard>
+  </div>
+</section>

@@ -1,13 +1,53 @@
+---
+const navItems = [
+  { label: 'Start Here', href: '/' },
+  { label: 'About Me', href: '/about' },
+  { label: 'Free Resources', href: '/free-resources' },
+  { label: 'Work With Me', href: '/work-with-me' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const path = Astro.url.pathname;
+---
+
 <header class="border-b border-paper-200">
-  <div class="mx-auto flex max-w-page flex-col gap-1.5 px-gutter pt-8 pb-6">
+  <div
+    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-gutter py-6"
+  >
     <a
       href="/"
-      class="self-start font-display text-display-sm tracking-[0.01em] text-ink-900 no-underline hover:text-peach-700"
+      class="flex flex-col gap-0.5 text-ink-900 no-underline hover:text-peach-700"
     >
-      Ioana Orca
+      <span class="font-display text-display-sm tracking-[0.01em]">
+        Ioana Orca
+      </span>
+      <span class="text-xs tracking-eyebrow text-peach-700 uppercase">
+        Demartini Method coaching
+      </span>
     </a>
-    <p class="font-display text-lg text-peach-700 italic">
-      Coaching for your next chapter.
-    </p>
+    <nav
+      aria-label="Main"
+      class="flex flex-wrap items-center gap-x-7 gap-y-1 text-[15px] font-medium"
+    >
+      {
+        navItems.map((item) => {
+          const current = item.href === path;
+          return (
+            <a
+              href={item.href}
+              aria-current={current ? 'page' : undefined}
+              class:list={[
+                'border-b-2 py-3 text-ink-900 no-underline',
+                current
+                  ? 'border-peach-700'
+                  : 'border-transparent hover:text-peach-700',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
   </div>
 </header>

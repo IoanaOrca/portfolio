@@ -1,0 +1,56 @@
+---
+import Button from '../Button.astro';
+
+// Not yet scheduled — see the handoff README's "still missing" list.
+const meetups = [
+  { date: '[Date]', title: '[Meetup title]', place: '[Place or online]' },
+  { date: '[Date]', title: '[Meetup title]', place: '[Place or online]' },
+];
+---
+
+<section
+  aria-labelledby="meet-me-in-a-group"
+  class="mx-auto grid max-w-page grid-cols-1 items-start gap-10 px-gutter py-section lg:grid-cols-2 lg:gap-20"
+>
+  <div>
+    <p class="mb-5 text-xs tracking-eyebrow text-peach-700 uppercase">
+      Upcoming meetups
+    </p>
+    <h2
+      id="meet-me-in-a-group"
+      class="text-display-lg leading-[1.1] text-ink-900"
+    >
+      Meet me{' '}
+      <span class="text-peach-700 italic">in a group.</span>
+    </h2>
+    <p class="mt-6 max-w-sm text-base leading-[1.6] text-ink-700">
+      Recorded meetups and courses will live here later.
+    </p>
+  </div>
+  <ul
+    role="list"
+    class="flex list-none flex-col gap-4"
+  >
+    {
+      meetups.map((meetup) => (
+        <li class="flex flex-wrap items-center justify-between gap-4 rounded-card bg-paper-100 px-8 py-7">
+          <div class="flex flex-col gap-1.5">
+            <p class="text-xs font-semibold tracking-[0.14em] text-peach-700 uppercase">
+              {meetup.date}
+            </p>
+            <p class="font-display text-display-xs text-ink-900">
+              {meetup.title}
+            </p>
+            <p class="text-sm text-ink-700">{meetup.place}</p>
+          </div>
+          <Button
+            href="#events"
+            variant="outline"
+          >
+            See event
+          </Button>
+        </li>
+      ))
+    }
+  </ul>
+</section>

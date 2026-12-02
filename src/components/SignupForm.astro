@@ -1,0 +1,294 @@
+---
+interface Props {
+  /* Namespaces this instance's label/input ids — required since a page (e.g.
+     Free Resources) can hold more than one of these at once. */
+  id: string;
+  /* Which page/form this is, recorded with the signup — e.g. "start-here". */
+  source: string;
+  /* dark: cream-on-charcoal, for a dark section. light: olive-on-cream, for a
+     card on the page background. */
+  theme?: 'dark' | 'light';
+  buttonLabel?: string;
+  successHeading?: string;
+  successBody?: string;
+}
+
+const {
+  id,
+  source,
+  theme = 'dark',
+  buttonLabel = 'Sign me up',
+  successHeading = 'You’re on the list.',
+  successBody = 'Thank you — I’ll be in touch.',
+} = Astro.props;
+
+const palette =
+  theme === 'light'
+    ? {
+        label: 'text-ink-700',
+        input: 'border-ink-500',
+        invalid: 'aria-invalid:border-peach-700',
+        button: 'bg-olive-600 text-paper-50 hover:bg-olive-700',
+        message: 'text-peach-700',
+        successHeading: 'text-ink-900',
+        successBody: 'text-ink-700',
+      }
+    : {
+        label: 'text-peach-300',
+        input: 'border-paper-50',
+        invalid: 'aria-invalid:border-peach-300',
+        button: 'bg-paper-50 text-peach-700 hover:bg-paper-25',
+        message: 'text-peach-300',
+        successHeading: 'text-paper-50',
+        successBody: 'text-paper-50/82',
+      };
+---
+
+{
+  /*
+    Both states share one grid cell, so the row stays the height of the form
+    and swapping in the confirmation cannot collapse it. The form hides with
+    `invisible` rather than `hidden` for the same reason: it has to keep
+    occupying the cell. See src/lib/subscribe.ts and CLAUDE.md for the rest of
+    this form's hard-won behaviour (duplicate signups, text/plain body, focus
+    handling on failure).
+  */
+}
+<div
+  data-signup-root
+  data-source={source}
+  data-button-label={buttonLabel}
+  class="grid"
+>
+  <form
+    novalidate
+    class="col-start-1 row-start-1 flex flex-col gap-3"
+  >
+    <label
+      for={`email-${id}`}
+      class:list={['text-xs tracking-eyebrow uppercase', palette.label]}
+    >
+      Your email
+    </label>
+
+    {
+      /*
+      Honeypot. Off-screen rather than display:none, which naive bots skip.
+      Never rename it to website/url/name: password managers fill those and
+      ignore autocomplete="off", and a filled honeypot discards a real signup.
+    */
+    }
+    <div
+      aria-hidden="true"
+      class="absolute -left-[9999px]"
+    >
+      <label for={`subject-${id}`}>Subject</label>
+      <input
+        id={`subject-${id}`}
+        data-honeypot
+        name="subject"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+      <input
+        id={`email-${id}`}
+        data-email
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="you@email.com"
+        class:list={[
+          'min-h-13 flex-1 basis-60 rounded-control border bg-paper-50 px-4.5 text-base text-ink-900 placeholder:text-ink-500',
+          palette.input,
+          palette.invalid,
+        ]}
+      />
+      <button
+        type="submit"
+        data-submit
+        class:list={[
+          'min-h-13 shrink-0 rounded-control px-7 text-[15px] font-semibold transition-[background-color] duration-150 disabled:cursor-default disabled:opacity-70',
+          palette.button,
+        ]}
+      >
+        {buttonLabel}
+      </button>
+    </div>
+
+    <p
+      data-error
+      id={`email-error-${id}`}
+      role="alert"
+      hidden
+      class:list={['text-sm', palette.message]}
+    >
+    </p>
+
+    {
+      /*
+      Request status, as opposed to field status: what the server did, not
+      what the address looks like. sr-only while empty keeps it out of flow.
+    */
+    }
+    <p
+      data-status
+      role="status"
+      class:list={['sr-only text-sm', palette.message]}
+    >
+    </p>
+  </form>
+
+  <div
+    data-success
+    class="invisible col-start-1 row-start-1 flex flex-col justify-center gap-2"
+  >
+    <h3
+      data-success-heading
+      tabindex="-1"
+      class:list={[
+        'font-display text-display-sm leading-[1.2]',
+        palette.successHeading,
+      ]}
+    >
+      {successHeading}
+    </h3>
+    <p class:list={['text-base', palette.successBody]}>{successBody}</p>
+  </div>
+</div>
+
+<script>
+  import { PUBLIC_SUBSCRIBE_URL } from 'astro:env/client';
+
+  import { isValidEmail, subscribe } from '../lib/subscribe';
+
+  const INVALID_MESSAGE = 'That doesn’t look like an email address.';
+  const FAILURE_MESSAGE = 'Something went wrong. Please try again.';
+  const PENDING_MESSAGE = 'Sending…';
+
+  // One script instance wires up every signup form on the page — Astro
+  // dedupes and runs identical <script> tags once, no matter how many
+  // SignupForm components are rendered.
+  const roots = document.querySelectorAll<HTMLElement>('[data-signup-root]');
+
+  roots.forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('form');
+    const success = root.querySelector<HTMLElement>('[data-success]');
+    const heading = root.querySelector<HTMLElement>('[data-success-heading]');
+    const email = root.querySelector<HTMLInputElement>('[data-email]');
+    const honeypot = root.querySelector<HTMLInputElement>('[data-honeypot]');
+    const error = root.querySelector<HTMLElement>('[data-error]');
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    const button = root.querySelector<HTMLButtonElement>('[data-submit]');
+
+    // Registered before the guard below: if any selector is ever mistyped the
+    // guard skips the real handler, and a form with no action and novalidate
+    // would then GET-submit, putting the address in the URL, history and
+    // server logs.
+    form?.addEventListener('submit', (event) => event.preventDefault());
+
+    if (
+      !form ||
+      !success ||
+      !heading ||
+      !email ||
+      !honeypot ||
+      !error ||
+      !status ||
+      !button
+    )
+      return;
+
+    const source = root.dataset.source ?? '';
+    const defaultLabel = root.dataset.buttonLabel ?? 'Sign me up';
+    const errorId = error.id;
+    let hasAttempted = false;
+
+    const showError = (message: string) => {
+      error.textContent = message;
+      error.hidden = false;
+      email.setAttribute('aria-invalid', 'true');
+      email.setAttribute('aria-describedby', errorId);
+    };
+
+    const clearError = () => {
+      error.hidden = true;
+      error.textContent = '';
+      email.removeAttribute('aria-invalid');
+      email.removeAttribute('aria-describedby');
+    };
+
+    // Announced by the live region either way; `visible` only decides whether
+    // sighted users see it, since the button already reads Sending….
+    const setStatus = (message: string, visible: boolean) => {
+      status.textContent = message;
+      status.classList.toggle('sr-only', !visible);
+    };
+
+    const clearStatus = () => setStatus('', false);
+
+    email.addEventListener('blur', () => {
+      if (!hasAttempted) return;
+      if (isValidEmail(email.value)) clearError();
+      else showError(INVALID_MESSAGE);
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      hasAttempted = true;
+
+      if (!isValidEmail(email.value)) {
+        showError(INVALID_MESSAGE);
+        clearStatus();
+        email.focus();
+        return;
+      }
+
+      clearError();
+      setStatus(PENDING_MESSAGE, false);
+      button.disabled = true;
+      button.textContent = PENDING_MESSAGE;
+
+      const result = await subscribe(PUBLIC_SUBSCRIBE_URL, {
+        email: email.value,
+        firstName: '',
+        honeypot: honeypot.value,
+        source,
+      });
+
+      if (result.ok) {
+        // Left visible, a failure message would keep padding the grid row.
+        clearStatus();
+        form.classList.add('invisible');
+        success.classList.remove('invisible');
+        // Only once it is visible: a hidden subtree refuses focus outright.
+        heading.focus();
+        return;
+      }
+
+      button.disabled = false;
+      button.textContent = defaultLabel;
+
+      if (result.reason === 'invalid') {
+        showError(INVALID_MESSAGE);
+        clearStatus();
+        email.focus();
+        return;
+      }
+
+      // A dead network says nothing about the address, so the field keeps its
+      // valid state and the message goes to the region that owns the request.
+      setStatus(FAILURE_MESSAGE, true);
+      // Disabling the button dropped focus to <body> if it was the thing
+      // focused; submitting with Enter leaves focus in the input, so
+      // restoring it unconditionally would move someone who never left the
+      // field.
+      if (document.activeElement === document.body) button.focus();
+    });
+  });
+</script>

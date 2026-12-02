@@ -1,0 +1,60 @@
+---
+const steps = [
+  {
+    numeral: '01',
+    title: 'A short first conversation',
+    body: 'We talk about what brings you here and whether this is the right fit.',
+  },
+  {
+    numeral: '02',
+    title: 'Sessions with the Demartini Method',
+    body: 'A clear, structured process, one step at a time.',
+  },
+  {
+    numeral: '03',
+    title: 'At your pace',
+    body: 'Online, in English or Romanian, scheduled around your life.',
+  },
+];
+---
+
+<section
+  aria-labelledby="three-simple-steps"
+  class="bg-paper-100"
+>
+  <div class="mx-auto max-w-page px-gutter py-section">
+    <p class="mb-5 text-xs tracking-eyebrow text-peach-700 uppercase">
+      How it works
+    </p>
+    <h2
+      id="three-simple-steps"
+      class="mb-14 text-display-lg leading-[1.1] text-ink-900"
+    >
+      Three simple steps
+    </h2>
+    <ol
+      role="list"
+      class="grid list-none grid-cols-1 gap-px border border-paper-200 bg-paper-200 sm:grid-cols-3"
+    >
+      {
+        steps.map((step) => (
+          <li
+            role="listitem"
+            class="flex flex-col gap-3.5 bg-paper-50 p-10"
+          >
+            <span
+              aria-hidden="true"
+              class="font-display text-display-xs text-peach-700"
+            >
+              {step.numeral}
+            </span>
+            <h3 class="text-display-sm leading-[1.15] text-ink-900">
+              {step.title}
+            </h3>
+            <p class="text-base leading-[1.65] text-ink-700">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

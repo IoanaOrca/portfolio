@@ -1,0 +1,247 @@
+---
+import Button from '../Button.astro';
+---
+
+{
+  /*
+    Same grid + invisible trick as SignupForm: form and success share one
+    cell so swapping to the confirmation can't collapse the card height.
+  */
+}
+<div class="relative grid">
+  <form
+    id="contact-form"
+    novalidate
+    class="col-start-1 row-start-1 flex flex-col gap-5 rounded-card bg-paper-100 p-card"
+  >
+    {
+      /* Honeypot. Formspree's own convention: a filled _gotcha is silently
+         discarded server-side, so the field name is fixed. */
+    }
+    <div
+      aria-hidden="true"
+      class="absolute -left-[9999px]"
+    >
+      <label for="contact-subject">Subject</label>
+      <input
+        id="contact-subject"
+        name="_gotcha"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label
+        for="contact-name"
+        class="text-xs tracking-[0.14em] text-ink-700 uppercase"
+      >
+        Name
+      </label>
+      <input
+        id="contact-name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        class="min-h-[50px] rounded-control border border-ink-500 bg-paper-50 px-4 text-base text-ink-900"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label
+        for="contact-email"
+        class="text-xs tracking-[0.14em] text-ink-700 uppercase"
+      >
+        Email
+      </label>
+      <input
+        id="contact-email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="you@email.com"
+        class="min-h-[50px] rounded-control border border-ink-500 bg-paper-50 px-4 text-base text-ink-900 placeholder:text-ink-500 aria-invalid:border-peach-700"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label
+        for="contact-topic"
+        class="text-xs tracking-[0.14em] text-ink-700 uppercase"
+      >
+        Which topic brings you here?
+      </label>
+      <select
+        id="contact-topic"
+        name="topic"
+        class="min-h-[50px] rounded-control border border-ink-500 bg-paper-50 px-3.5 text-base text-ink-900"
+      >
+        <option>Resentment towards a parent or a boss</option>
+        <option>Shame and guilt around money, success and self-worth</option>
+        <option>Feeling stuck, unsure who I am or what’s next</option>
+      </select>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label
+        for="contact-message"
+        class="text-xs tracking-[0.14em] text-ink-700 uppercase"
+      >
+        Message
+      </label>
+      <textarea
+        id="contact-message"
+        name="message"
+        rows="6"
+        required
+        class="rounded-control border border-ink-500 bg-paper-50 px-4 py-3.5 text-base leading-[1.5] text-ink-900"
+      ></textarea>
+    </div>
+
+    <p
+      id="contact-error"
+      role="alert"
+      hidden
+      class="text-sm text-peach-700"
+    >
+    </p>
+
+    {/* Request status, as opposed to field status: what the server did. */}
+    <p
+      id="contact-status"
+      role="status"
+      class="sr-only text-sm text-ink-700"
+    >
+    </p>
+
+    <Button
+      type="submit"
+      class="mt-1.5 w-full"
+    >
+      Send
+    </Button>
+  </form>
+
+  <div
+    id="contact-success"
+    class="invisible col-start-1 row-start-1 flex flex-col justify-center gap-3 rounded-card bg-paper-100 p-card"
+  >
+    <h3
+      id="contact-success-heading"
+      tabindex="-1"
+      class="font-display text-display-sm leading-[1.2] text-ink-900"
+    >
+      Message sent.
+    </h3>
+    <p class="text-base text-ink-700">Thank you — I’ll get back to you soon.</p>
+  </div>
+</div>
+
+<script>
+  import { PUBLIC_CONTACT_FORM_URL } from 'astro:env/client';
+
+  import { sendContactMessage } from '../../lib/contact';
+
+  const INVALID_MESSAGE =
+    'Please fill in your name, a valid email and a message.';
+  const FAILURE_MESSAGE =
+    'Something went wrong. Please try again, or email me directly.';
+  const PENDING_MESSAGE = 'Sending…';
+  const DEFAULT_LABEL = 'Send';
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const success = document.querySelector<HTMLElement>('#contact-success');
+  const heading = document.querySelector<HTMLElement>(
+    '#contact-success-heading',
+  );
+  const name = document.querySelector<HTMLInputElement>('#contact-name');
+  const email = document.querySelector<HTMLInputElement>('#contact-email');
+  const topic = document.querySelector<HTMLSelectElement>('#contact-topic');
+  const message =
+    document.querySelector<HTMLTextAreaElement>('#contact-message');
+  const honeypot = document.querySelector<HTMLInputElement>('#contact-subject');
+  const error = document.querySelector<HTMLElement>('#contact-error');
+  const status = document.querySelector<HTMLElement>('#contact-status');
+  const button = form?.querySelector<HTMLButtonElement>(
+    'button[type="submit"]',
+  );
+
+  // Registered before the guard below: if any id is ever mistyped the guard
+  // skips the real handler, and a form with no action and novalidate would
+  // then GET-submit the message, putting it in the URL, history and server
+  // logs.
+  form?.addEventListener('submit', (event) => event.preventDefault());
+
+  if (
+    form &&
+    success &&
+    heading &&
+    name &&
+    email &&
+    topic &&
+    message &&
+    honeypot &&
+    error &&
+    status &&
+    button
+  ) {
+    const setStatus = (text: string, visible: boolean) => {
+      status.textContent = text;
+      status.classList.toggle('sr-only', !visible);
+    };
+
+    const clearError = () => {
+      error.hidden = true;
+      error.textContent = '';
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      // Required/type=email on the fields above give free, accessible
+      // native validation UI — no need to duplicate it by hand.
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      clearError();
+      setStatus(PENDING_MESSAGE, false);
+      button.disabled = true;
+      button.textContent = PENDING_MESSAGE;
+
+      const result = await sendContactMessage(PUBLIC_CONTACT_FORM_URL, {
+        name: name.value,
+        email: email.value,
+        topic: topic.value,
+        message: message.value,
+        honeypot: honeypot.value,
+      });
+
+      if (result.ok) {
+        setStatus('', false);
+        form.classList.add('invisible');
+        success.classList.remove('invisible');
+        heading.focus();
+        return;
+      }
+
+      button.disabled = false;
+      button.textContent = DEFAULT_LABEL;
+
+      if (result.reason === 'invalid') {
+        error.textContent = INVALID_MESSAGE;
+        error.hidden = false;
+        setStatus('', false);
+        return;
+      }
+
+      setStatus(FAILURE_MESSAGE, true);
+      if (document.activeElement === document.body) button.focus();
+    });
+  }
+</script>

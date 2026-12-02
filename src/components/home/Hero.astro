@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+
+import heroPortrait from '../../assets/images/ioana-hero-studio.jpg';
+import Button from '../Button.astro';
+---
+
+<section>
+  <div
+    class="mx-auto grid max-w-page grid-cols-1 items-center gap-16 px-gutter py-section lg:grid-cols-2"
+  >
+    <div>
+      <p class="mb-7 text-xs tracking-eyebrow text-peach-700 uppercase">
+        Welcome
+      </p>
+      <h1
+        class="text-display-xl leading-[1.04] tracking-[-0.01em] text-ink-900"
+      >
+        Something in you already knows{' '}
+        <span class="text-peach-700 italic">it’s time to change.</span>
+      </h1>
+      <p class="mt-9 max-w-lg text-lg leading-[1.65] text-ink-700">
+        I’m Ioana, a certified Demartini Method facilitator. I help women
+        dissolve the old stories that keep them stuck, with a clear,
+        step-by-step method. Pick the door that feels like you.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-6">
+        <Button href="#doors">Pick your door</Button>
+        <a
+          href="/about"
+          class="text-[15px] font-semibold text-peach-700"
+        >
+          Meet Ioana
+        </a>
+      </div>
+    </div>
+    <Image
+      src={heroPortrait}
+      alt="Ioana Orca, seated with a laptop against a warm neutral backdrop"
+      sizes="(min-width: 1024px) 50vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="aspect-[4/5] w-full rounded-card object-cover"
+    />
+  </div>
+</section>

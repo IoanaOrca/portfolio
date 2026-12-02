@@ -1,0 +1,33 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  /* dark is for a dark section — bordered, no fill. */
+  variant?: 'peach' | 'dark';
+}
+
+const { quote, name, variant = 'peach' } = Astro.props;
+
+const styles =
+  variant === 'dark'
+    ? {
+        card: 'border border-ink-700',
+        quote: 'text-paper-50',
+        name: 'text-peach-300',
+      }
+    : { card: 'bg-peach-100', quote: 'text-ink-900', name: 'text-ink-900' };
+---
+
+<figure class:list={['flex flex-col gap-6 rounded-card p-card', styles.card]}>
+  <blockquote
+    class:list={[
+      'font-display text-display-sm leading-[1.3] italic',
+      styles.quote,
+    ]}
+  >
+    “{quote}”
+  </blockquote>
+  <figcaption class:list={['text-sm tracking-[0.12em] uppercase', styles.name]}>
+    — {name}
+  </figcaption>
+</figure>

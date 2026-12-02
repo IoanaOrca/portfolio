@@ -1,0 +1,51 @@
+---
+const training = [
+  { text: 'Over 20 years of personal development reading' },
+  { text: 'Coaching training' },
+  { text: 'Demartini Breakthrough Experience', note: '· February 2026' },
+  { text: 'Certified Demartini Method facilitator' },
+  { text: 'Intern at the Demartini Breakthrough Experience' },
+  { text: '[Other programmes — to add]', muted: true },
+];
+---
+
+<section
+  aria-labelledby="why-i-work-this-way"
+  class="mx-auto grid max-w-page grid-cols-1 items-start gap-12 px-gutter py-section lg:grid-cols-2 lg:gap-22"
+>
+  <div>
+    <p class="mb-5 text-xs tracking-eyebrow text-peach-700 uppercase">
+      Why I work this way
+    </p>
+    <p
+      id="why-i-work-this-way"
+      class="font-display text-display-lg leading-[1.2] text-ink-900"
+    >
+      I bring an engineer’s mind to inner work:{' '}
+      <span class="text-peach-700 italic">
+        structured, clear, step by step,
+      </span>{' '}
+      combined with the Demartini Method.
+    </p>
+  </div>
+  <div class="rounded-card bg-peach-100 p-card">
+    <h2 class="mb-6 text-display-md leading-[1.2] text-ink-900">
+      My path and training
+    </h2>
+    <ul class="flex flex-col divide-y divide-ink-500">
+      {
+        training.map((item) => (
+          <li
+            class:list={[
+              'py-3.5 text-base leading-[1.5]',
+              item.muted ? 'text-ink-700' : 'text-ink-900',
+            ]}
+          >
+            {item.text}
+            {item.note && <span class="text-ink-700"> {item.note}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+---
+import Button from '../Button.astro';
+
+const doors = [
+  {
+    numeral: '01',
+    title: 'Resentment towards a parent or a boss you can’t let go of',
+    body: 'The same tension keeps showing up with authority figures. Together we dissolve where it started.',
+    tag: 'Free guide · PDF',
+    cta: 'Get the free guide: Release parental and authority wounds',
+    href: '/free-resources',
+  },
+  {
+    numeral: '02',
+    title: 'Shame and guilt around money, success and self-worth',
+    body: 'You work hard, yet something whispers you don’t deserve more. Let’s clear that voice.',
+    tag: 'Free guide · PDF',
+    cta: 'Get the free guide: Dissolve shame and guilt',
+    href: '/free-resources',
+  },
+  {
+    numeral: '03',
+    title: 'Feeling stuck, unsure who you are or what’s next',
+    body: 'When you know what you truly value, decisions get simple.',
+    tag: 'Free test · online',
+    cta: 'Take the free values test',
+    href: '/values',
+  },
+];
+---
+
+<section
+  id="doors"
+  aria-labelledby="three-doors"
+  class="bg-paper-100"
+>
+  <div class="mx-auto max-w-page px-gutter py-section">
+    <p class="mb-5 text-xs tracking-eyebrow text-peach-700 uppercase">
+      Three doors
+    </p>
+    <h2
+      id="three-doors"
+      class="mb-14 max-w-2xl text-display-lg leading-[1.1] text-ink-900"
+    >
+      Which one{' '}
+      <span class="text-peach-700 italic">feels like you?</span>
+    </h2>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        doors.map((door) => (
+          <article class="flex flex-col gap-4.5 rounded-card bg-paper-50 p-card">
+            <span
+              aria-hidden="true"
+              class="font-display text-display-xs text-peach-700"
+            >
+              {door.numeral}
+            </span>
+            <h3 class="text-display-sm leading-[1.15] text-ink-900">
+              {door.title}
+            </h3>
+            <p class="grow text-base leading-[1.65] text-ink-700">
+              {door.body}
+            </p>
+            <div class="flex flex-col gap-3.5 border-t border-paper-200 pt-5">
+              <p class="text-xs tracking-[0.16em] text-ink-700 uppercase">
+                {door.tag}
+              </p>
+              <Button
+                href={door.href}
+                class="w-full"
+              >
+                {door.cta}
+              </Button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

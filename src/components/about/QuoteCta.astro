@@ -1,0 +1,28 @@
+---
+import Button from '../Button.astro';
+---
+
+<section
+  aria-label="Client reflection"
+  class="bg-ink-900"
+>
+  <figure
+    class="mx-auto flex max-w-3xl flex-col items-center gap-7 px-gutter py-section text-center"
+  >
+    <blockquote
+      class="font-display text-display-lg leading-[1.25] text-paper-50 italic"
+    >
+      “[One strong client quote — to add, with permission]”
+    </blockquote>
+    <figcaption class="text-sm tracking-[0.14em] text-peach-300 uppercase">
+      — [First name]
+    </figcaption>
+    <Button
+      href="/free-resources"
+      variant="light"
+      class="mt-2"
+    >
+      Explore the free resources
+    </Button>
+  </figure>
+</section>

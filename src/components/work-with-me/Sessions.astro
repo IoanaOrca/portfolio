@@ -1,0 +1,46 @@
+---
+import Button from '../Button.astro';
+---
+
+<section
+  aria-labelledby="choose-your-way-in"
+  class="mx-auto max-w-page px-gutter py-section"
+>
+  <p class="mb-5 text-xs tracking-eyebrow text-peach-700 uppercase">Sessions</p>
+  <h2
+    id="choose-your-way-in"
+    class="mb-14 text-display-lg leading-[1.1] text-ink-900"
+  >
+    Choose your way in
+  </h2>
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <article
+      class="flex flex-col gap-4.5 rounded-card border border-paper-200 p-card"
+    >
+      <h3
+        class="text-sm font-semibold tracking-[0.16em] text-ink-900 uppercase"
+      >
+        Single session
+      </h3>
+      <p class="font-display text-display-xl leading-none text-ink-900">€40</p>
+      <p class="grow text-base leading-[1.6] text-ink-700">
+        Online, in English or Romanian.
+      </p>
+      <Button href="/contact">Book a session</Button>
+    </article>
+    <article class="flex flex-col gap-4.5 rounded-card bg-peach-100 p-card">
+      <h3
+        class="text-sm font-semibold tracking-[0.16em] text-ink-900 uppercase"
+      >
+        Package of 5 sessions
+      </h3>
+      <p class="font-display text-display-xl leading-none text-ink-700">
+        [€ —]
+      </p>
+      <p class="grow text-base leading-[1.6] text-ink-900">
+        [Price and package name to decide]
+      </p>
+      <Button href="/contact">Book the package</Button>
+    </article>
+  </div>
+</section>

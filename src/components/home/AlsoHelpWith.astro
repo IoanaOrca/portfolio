@@ -1,0 +1,32 @@
+---
+const items = [
+  'Fear of leaving a secure job',
+  'Fear of being seen',
+  'Feeling disconnected',
+];
+---
+
+<section aria-labelledby="also-help-with">
+  <div
+    class="mx-auto flex max-w-page flex-wrap items-baseline gap-6 px-gutter py-section"
+  >
+    <h2
+      id="also-help-with"
+      class="text-display-md text-ink-900"
+    >
+      I also help with
+    </h2>
+    <ul
+      role="list"
+      class="flex list-none flex-wrap gap-3"
+    >
+      {
+        items.map((item) => (
+          <li class="rounded-full border border-ink-500 px-5.5 py-3 text-base text-ink-700">
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
